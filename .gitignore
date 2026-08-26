@@ -28,5 +28,15 @@ python_data_cleaning_blog.md
 # 日志
 *.log
 
-#向量数据库
+# 向量数据库
 my_vector_db/
+
+# 项目相关
+src/
+.python-version
+pyproject.toml
+uv.lock
+
+# 配置与提示词
+settings.yaml
+prompts/
