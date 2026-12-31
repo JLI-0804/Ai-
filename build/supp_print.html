@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>测试逻辑性学习手册 · 增补稿</title>
+<style>
+  :root{
+    --ink:#1b1b1f;
+    --muted:#5c6470;
+    --accent:#a63d2f;
+    --accent2:#2f5d8a;
+    --line:#d9d6cf;
+    --bg:#f5f3ee;
+    --card:#ffffff;
+    --soft:#faf8f4;
+    --ok:#2f7d4f;
+    --warn:#b06a12;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.78;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    max-width:980px;
+    margin:0 auto;
+    padding:0 22px 80px;
+  }
+  /* ---------- cover ---------- */
+  .cover{
+    background:linear-gradient(160deg,#23262d 0%,#15161a 60%,#1c232b 100%);
+    color:#e9e6df;
+    margin:0 -22px 46px;
+    padding:64px 56px 52px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";
+    position:absolute;
+    right:-80px;top:-80px;
+    width:320px;height:320px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:50%;
+  }
+  .cover .kicker{
+    font-size:13px;
+    letter-spacing:.35em;
+    color:#c8a15a;
+    margin:0 0 18px;
+  }
+  .cover h1{
+    font-size:42px;
+    line-height:1.25;
+    margin:0 0 8px;
+    font-weight:800;
+    letter-spacing:.02em;
+  }
+  .cover h1 .thin{font-weight:400;color:#b9b4a8;}
+  .cover .sub{
+    font-size:19px;
+    color:#c9c4b8;
+    margin:14px 0 26px;
+    font-weight:400;
+  }
+  .cover .rule{
+    width:64px;height:3px;background:var(--accent);margin:26px 0;
+  }
+  .cover .meta{
+    font-size:13.5px;
+    color:#9a958a;
+    line-height:2;
+  }
+  .cover .tags{
+    margin-top:26px;
+    display:flex;flex-wrap:wrap;gap:8px;
+  }
+  .cover .tags span{
+    font-size:12.5px;
+    border:1px solid rgba(255,255,255,.22);
+    color:#d8d3c8;
+    padding:4px 12px;
+    border-radius:999px;
+  }
+  /* ---------- toc ---------- */
+  .toc{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:26px 30px;
+    margin-bottom:44px;
+  }
+  .toc h2{
+    font-size:15px;letter-spacing:.2em;color:var(--muted);
+    margin:0 0 16px;font-weight:700;
+  }
+  .toc ol{
+    margin:0;padding-left:20px;
+    columns:2;column-gap:36px;
+  }
+  .toc li{
+    margin:0 0 10px;
+    font-size:14.5px;
+    break-inside:avoid;
+  }
+  .toc li a{color:var(--ink);text-decoration:none;}
+  .toc li a:hover{color:var(--accent);}
+  .toc li small{color:var(--muted);}
+  /* ---------- sections ---------- */
+  section{margin-bottom:56px;}
+  .sec-head{
+    display:flex;align-items:baseline;gap:16px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:12px;
+    margin-bottom:28px;
+  }
+  .sec-num{
+    font-size:13px;font-weight:800;color:var(--accent);
+    letter-spacing:.12em;
+    white-space:nowrap;
+  }
+  .sec-head h2{
+    font-size:26px;margin:0;font-weight:800;letter-spacing:.01em;
+  }
+  .sec-head .en{
+    margin-left:auto;font-size:12px;color:var(--muted);
+    letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
+  }
+  h3{
+    font-size:19px;margin:34px 0 12px;font-weight:700;
+    padding-left:12px;border-left:4px solid var(--accent);
+    line-height:1.4;
+  }
+  h4{
+    font-size:16px;margin:22px 0 8px;font-weight:700;color:#2b2f36;
+  }
+  p{margin:10px 0;}
+  .lead{
+    font-size:16.5px;color:#33373d;
+    background:var(--soft);
+    border-left:3px solid var(--accent2);
+    padding:14px 18px;border-radius:0 8px 8px 0;
+    margin:14px 0 20px;
+  }
+  strong{font-weight:700;}
+  .hl{background:linear-gradient(transparent 62%, #f3d9a4 62%);font-weight:700;}
+  .muted{color:var(--muted);}
+  .small{font-size:13.5px;}
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:22px 26px;
+    margin:18px 0;
+  }
+  .card.soft{background:var(--soft);}
+  .card.accent{border-left:4px solid var(--accent);}
+  .card.blue{border-left:4px solid var(--accent2);}
+  /* ---------- tables ---------- */
+  .tw{overflow-x:auto;margin:16px 0;}
+  table{
+    border-collapse:collapse;width:100%;
+    font-size:14px;background:#fff;
+  }
+  th,td{
+    border:1px solid var(--line);
+    padding:9px 12px;
+    text-align:left;vertical-align:top;
+  }
+  thead th{
+    background:#26292f;color:#f2efe8;
+    font-weight:700;font-size:13.5px;
+    border-color:#26292f;
+  }
+  tbody tr:nth-child(even){background:#faf9f6;}
+  td.num,th.num{text-align:center;white-space:nowrap;}
+  .tag{
+    display:inline-block;font-size:11.5px;font-weight:700;
+    padding:1px 7px;border-radius:4px;white-space:nowrap;
+  }
+  .tag.p0{background:#fbe3df;color:#a63d2f;}
+  .tag.p1{background:#fdeccd;color:#8a5a12;}
+  .tag.p2{background:#e2edf7;color:#2f5d8a;}
+  .tag.p3{background:#e9e7e1;color:#5c6470;}
+  /* ---------- exercise ---------- */
+  .ex{
+    border:1px solid #cfc9bd;
+    border-radius:14px;
+    overflow:hidden;
+    margin:26px 0;
+    background:#fff;
+  }
+  .ex-head{
+    background:#26292f;color:#f2efe8;
+    padding:14px 22px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .ex-head .badge{
+    background:#c8a15a;color:#1b1b1f;
+    font-size:11.5px;font-weight:800;letter-spacing:.1em;
+    padding:3px 10px;border-radius:4px;
+  }
+  .ex-head h3{
+    margin:0;padding:0;border:0;font-size:16.5px;color:#fff;
+  }
+  .ex-head .time{
+    margin-left:auto;font-size:12px;color:#bcb6a8;
+  }
+  .ex-body{padding:20px 24px;}
+  .task{
+    font-size:15px;background:var(--soft);
+    border:1px dashed #cfc9bd;border-radius:8px;
+    padding:14px 18px;margin:0 0 16px;
+  }
+  .task ol{margin:8px 0 0;padding-left:22px;}
+  .task li{margin:5px 0;}
+  /* answer sheet */
+  .sheet{
+    border:1px solid var(--line);border-radius:8px;
+    margin:14px 0;background:#fff;
+  }
+  .sheet .row{
+    display:flex;border-bottom:1px solid #ece9e2;
+  }
+  .sheet .row:last-child{border-bottom:0;}
+  .sheet .k{
+    flex:0 0 132px;
+    background:#f3f1ec;color:#444;
+    font-size:13px;font-weight:700;
+    padding:12px 14px;
+    border-right:1px solid #ece9e2;
+  }
+  .sheet .v{
+    flex:1;padding:12px 14px;
+    font-size:13px;color:#b3aea3;
+  }
+  /* details answer */
+  details.ans{
+    margin:14px 0 4px;
+    border:1px solid #cdd8c8;
+    border-radius:8px;
+    background:#f7faf5;
+    overflow:hidden;
+  }
+  details.ans > summary{
+    cursor:pointer;
+    list-style:none;
+    padding:12px 18px;
+    font-weight:700;
+    font-size:14px;
+    color:var(--ok);
+    background:#eef5ea;
+    border-bottom:1px solid #d9e5d3;
+    user-select:none;
+  }
+  details.ans > summary::-webkit-details-marker{display:none;}
+  details.ans > summary::before{
+    content:"▸";
+    display:inline-block;margin-right:8px;
+    transition:transform .15s;
+  }
+  details.ans[open] > summary::before{transform:rotate(90deg);}
+  details.ans .ans-body{padding:16px 20px;}
+  /* toolbar */
+  .toolbar{
+    position:sticky;top:0;z-index:20;
+    display:flex;justify-content:flex-end;
+    padding:10px 0;
+    background:linear-gradient(var(--bg),rgba(245,243,238,0));
+  }
+  .toolbar button{
+    font-family:inherit;font-size:13px;font-weight:700;
+    border:1px solid #bdb6a8;background:#fff;color:#3b3f45;
+    padding:7px 16px;border-radius:999px;cursor:pointer;
+    box-shadow:0 1px 3px rgba(0,0,0,.06);
+  }
+  .toolbar button:hover{border-color:var(--accent);color:var(--accent);}
+  /* case list */
+  .case{
+    border:1px solid var(--line);border-radius:8px;
+    padding:12px 16px;margin:10px 0;background:#fff;
+  }
+  .case .cid{
+    font-weight:800;color:var(--accent);
+    font-size:13px;margin-right:8px;
+  }
+  .case .meta-row{
+    display:grid;grid-template-columns:64px 1fr;gap:2px 10px;
+    font-size:13.5px;margin-top:6px;
+  }
+  .case .meta-row .lab{color:var(--muted);font-weight:700;}
+  .case .meta-row .val{color:#2b2f36;}
+  /* code / diagram */
+  pre.diagram{
+    background:#22252b;color:#e6e2d8;
+    border-radius:10px;padding:18px 20px;
+    overflow-x:auto;font-size:12.5px;line-height:1.6;
+    font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+    margin:16px 0;
+  }
+  pre.diagram .c{color:#8fb3d9;}
+  pre.diagram .r{color:#e6938a;}
+  code{
+    background:#eeeae2;padding:1px 6px;border-radius:4px;
+    font-size:.9em;font-family:"SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  .fig{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;}
+  .fig svg{width:100%;height:auto;display:block;}
+  .fig figcaption{
+    font-size:13px;color:var(--muted);margin-top:12px;
+    text-align:center;
+  }
+  .fig .figtitle{
+    font-size:14px;font-weight:800;color:#2b2f36;margin:2px 0 10px;
+  }
+  .callout{
+    display:flex;gap:12px;
+    background:#fdf6e7;border:1px solid #eedcb8;
+    border-radius:10px;padding:14px 18px;margin:16px 0;
+    font-size:14px;
+  }
+  .callout .ic{font-weight:900;color:var(--warn);}
+  .callout.red{background:#fceeeb;border-color:#f0cbc4;}
+  .callout.red .ic{color:var(--accent);}
+  .callout.green{background:#eef6ec;border-color:#cfe3c8;}
+  .callout.green .ic{color:var(--ok);}
+  ul.tight,ol.tight{margin:8px 0;padding-left:22px;}
+  ul.tight li,ol.tight li{margin:5px 0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:760px){
+    .cover{padding:44px 26px;}
+    .cover h1{font-size:30px;}
+    .toc ol{columns:1;}
+    .grid2{grid-template-columns:1fr;}
+    .sheet .k{flex-basis:104px;}
+  }
+  /* ---------- print ---------- */
+  @media print{
+    body{background:#fff;font-size:11.2pt;}
+    .page{max-width:none;padding:0;}
+    .cover{margin:0 0 24px;padding:40px 36px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .cover h1{font-size:32pt;}
+    .toolbar{display:none;}
+    section{break-before:page;}
+    .cover + .toc{break-after:page;}
+    details.ans{break-inside:avoid;}
+    details.ans[open] > summary{border-bottom:1px solid #d9e5d3;}
+    table,.fig,.case,.ex{break-inside:avoid;}
+    thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    a{color:inherit;text-decoration:none;}
+  }
+
+  @page{size:A4;margin:15mm 14mm;}
+  body{background:#fff;}
+  @media print{
+    section{break-before:auto !important; margin-top:16mm;}
+    section#s1{margin-top:0;}
+    section > :first-child{break-after:avoid;}
+    table{break-inside:auto !important;}
+    tr{break-inside:avoid;}
+    details.ans{break-inside:auto !important;}
+    details.ans > summary{break-after:avoid;}
+    .case,.ex,.sheet,.tip,.warn{break-inside:auto !important;}
+    h2,h3,h4{break-after:avoid;}
+    .fig{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= COVER ================= -->
+  
+
+  
+
+  <!-- ================= TOC ================= -->
+  
+
+  <!-- ================= SECTION 1 ================= -->
+  <section id="s1">
+    <div class="sec-head">
+      <span class="sec-num">增补 01</span>
+      <h2>练习闭环：先写后对</h2>
+      <span class="en">Practice Loop</span>
+    </div>
+
+    <p class="lead">原稿的练习只有「题目 + 要点答案」，读者会先看答案、产生「我会了」的错觉。逻辑性是程序性技能，必须按「限时写 → 自评 → 对照 → 记断点」四步走，这一节把两道原题补成完整答案。</p>
+
+    <h3>1.1 四步法（每道题固定动作）</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:56px">步</th><th style="width:150px">动作</th><th>标准</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>限时写</td><td>遮住答案，按「规则 → 模型 → 用例 → 取舍」四栏写，6 分钟。写不出就留空，不要偷看。</td></tr>
+          <tr><td class="num">2</td><td>自评</td><td>用原稿 1.6 的五项评分尺（澄清 / 框架 / 深度 / 取舍 / 表达）各打 0–10 分。</td></tr>
+          <tr><td class="num">3</td><td>对照</td><td>只找「我漏的那一条」，不要逐字比对；漏的写进第 4 步。</td></tr>
+          <tr><td class="num">4</td><td>记断点</td><td>写一行：「我断在第 X 层，缺的是 ___」，抄进原稿 9.6 错题本。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="ic">!</span>
+      <div>两份答案都按「四段式」写全（前置 / 操作 / 期望 / 优先级与关联规则）。要点式答案不算答案——那是目录。</div>
+    </div>
+
+    <!-- ============ EXERCISE 1 ============ -->
+    <div class="ex">
+      <div class="ex-head">
+        <span class="badge">练习一</span>
+        <h3>每日签到活动</h3>
+        <span class="time">限时 6 分钟</span>
+      </div>
+      <div class="ex-body">
+        <div class="task">
+          <strong>题目：</strong>测一个每日签到活动——连续签到 7 天有大奖，断签后从第 1 天重算，可补签一次，奖励直接进背包。
+          <ol>
+            <li>写出 3 个必须先确认的规则（能多写更好）；</li>
+            <li>说明你选哪些模型、为什么；</li>
+            <li>写至少 8 条带期望结果的用例（四段式）；</li>
+            <li>如果只留 3 条，选哪 3 条，理由与兜底。</li>
+          </ol>
+        </div>
+
+        <div class="sheet">
+          <div class="row"><div class="k">① 规则</div><div class="v">在这里写：重置时间 / 补签口径 / 断签判定 / 领奖方式 / 背包满 ……</div></div>
+          <div class="row"><div class="k">② 模型</div><div class="v">时间轴 / 状态机 / 数据流 / 信任边界，选哪几个、为什么</div></div>
+          <div class="row"><div class="k">③ 用例</div><div class="v">C1…C8，每条：前置 · 操作 · 期望 · 优先级</div></div>
+          <div class="row"><div class="k">④ 取舍</div><div class="v">只留 3 条 → 风险对应 → 兜底</div></div>
+          <div class="row"><div class="k">断点</div><div class="v">我断在第 ___ 层，缺的是 ___</div></div>
+        </div>
+
+        <details class="ans" open>
+          <summary>参考答案（写完再展开）</summary>
+          <div class="ans-body">
+
+            <h4>① 必须先确认的规则（报 5 条，标出最高价值 3 条）</h4>
+            <ol class="tight">
+              <li><strong>重置时间与口径：</strong>服务器 5:00 还是 0:00 重置？按自然日还是活动日？<span class="tag p0">最高价值</span></li>
+              <li><strong>断签判定：</strong>断 1 天就重算，还是活动期内累计断签？跨月是否清零？<span class="tag p0">最高价值</span></li>
+              <li><strong>补签口径：</strong>补签算不算连续天数？能否补前天 / 更早？次数每日刷新还是每期一次？<span class="tag p0">最高价值</span></li>
+              <li><strong>领奖方式：</strong>第 7 天自动发还是手动领？领取状态如何记录？</li>
+              <li><strong>发放与背包：</strong>奖励直接进背包，背包满时转邮件还是整单失败？</li>
+            </ol>
+
+            <h4>② 模型选择</h4>
+            <ul class="tight">
+              <li><strong>状态机（主）：</strong>连续天数 1–7、断签、补签、已领奖、已过期——状态和迁移是核心。</li>
+              <li><strong>时间轴（主）：</strong>跨天临界、跨月 / 跨年、服务器时间与本地时间不一致。</li>
+              <li><strong>数据流（辅）：</strong>领奖 → 背包 / 邮件；补签扣次数。</li>
+              <li><strong>信任边界（辅）：</strong>签到状态与连续天数必须服务端记录，改本地时间无效。</li>
+            </ul>
+            <p class="small muted">为什么：这个功能「变化的对象」是连续天数（状态）和跨天时刻（时间），所以状态机 + 时间轴做主逻辑，数据流和信任边界补失败分支。</p>
+
+            <h4>③ 8+ 条四段式用例</h4>
+            <div class="case">
+              <div><span class="cid">C1</span>跨天归属（前一天）<span class="tag p0">P0</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">服务器时间 4:59:55，连续天数 = 3，今日未签</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">4:59:59 点击签到</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">归属前一天，连续 3 → 4，今日次数已用，记录时间正确</span></div>
+              <div class="meta-row"><span class="lab">关联</span><span class="val">时间归属规则 · 时间轴 T0</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C2</span>跨天处理中<span class="tag p0">P0</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">客户端 4:59:59 发起请求，网络延迟</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">服务端 5:00:01 才处理</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">按服务器受理时间归属同一自然日，只加 1 天；不出现「两头都算」或「都不算」</span></div>
+              <div class="meta-row"><span class="lab">关联</span><span class="val">时序 + 时间临界</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C3</span>断签重算<span class="tag p0">P0</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">连续天数 = 5，昨天未签</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">今日签到</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">连续重置为 1，不触发第 7 天大奖，展示同步为第 1 天</span></div>
+              <div class="meta-row"><span class="lab">关联</span><span class="val">状态机 · 断签边</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C4</span>补签恢复连续<span class="tag p0">P0</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">连续 = 5，昨天断签，补签次数 = 1</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">补签昨天 → 再签今天</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">补签后连续 = 6，再签 = 7 触发大奖；补签次数 = 0，扣减只一次</span></div>
+              <div class="meta-row"><span class="lab">关联</span><span class="val">补签规则 · 状态迁移</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C5</span>补签幂等<span class="tag p1">P1</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">同 C4，补签已完成</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">再次点击补签 / 抓包重放补签请求</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">拒绝或无效，不重复扣次数、不重复加天、记录唯一</span></div>
+              <div class="meta-row"><span class="lab">关联</span><span class="val">重复算子 · 幂等</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C6</span>领奖幂等<span class="tag p0">P0</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">已达第 7 天，奖励未领</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">连点领取 5 次 / 并发 2 个请求</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">只发一次，领取状态置为已领，背包只 +1 份，重复请求返回已领取</span></div>
+              <div class="meta-row"><span class="lab">关联</span><span class="val">重复并发 · 资损</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C7</span>背包满<span class="tag p1">P1</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">背包 99/100，大奖含 2 种物品，邮件正常</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">点击领取</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">第 1 件入包，第 2 件转邮件并提示；领取状态已置，邮件可领且不重复</span></div>
+              <div class="meta-row"><span class="lab">关联</span><span class="val">数据流 · 半成功</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C8</span>防改本地时间<span class="tag p1">P1</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">手机本地时间改到明天，服务器未跨天</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">点击签到</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">按服务器时间判定，不能提前领；客户端提示次日再来</span></div>
+              <div class="meta-row"><span class="lab">关联</span><span class="val">信任边界 · 篡改</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C9</span>跨月 / 跨年连续天数<span class="tag p1">P1</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">连续 = 6，当天为月末最后一天</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">次日（新月份）签到</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">按活动规则处理，不因自然月清零；连续 = 7 正常触发大奖</span></div>
+              <div class="meta-row"><span class="lab">关联</span><span class="val">时间轴 · 跨月</span></div>
+            </div>
+
+            <h4>④ 只留 3 条</h4>
+            <ol class="tight">
+              <li><strong>C1 / C2 跨天归属：</strong>最容易出现「两头都算」或「都不算」，直接决定连续天数正确性。</li>
+              <li><strong>C4 补签计入连续的规则正确性：</strong>补签是本活动最复杂的规则，错则核心权益受损。</li>
+              <li><strong>C6 领奖幂等：</strong>重复发奖即资损，且可被连点 / 重放放大。</li>
+            </ol>
+            <p><strong>兜底：</strong>展示、红点、多语言、低端机适配走回归与自动化；未覆盖项列风险清单，由负责人书面确认。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- ============ EXERCISE 2 ============ -->
+    <div class="ex">
+      <div class="ex-head">
+        <span class="badge">练习二</span>
+        <h3>好友赠送体力</h3>
+        <span class="time">限时 6 分钟</span>
+      </div>
+      <div class="ex-body">
+        <div class="task">
+          <strong>题目：</strong>用 10 类失效算子给「好友赠送体力」过一遍，至少写 6 条带期望结果的四段式用例，并<strong>逐条标出用了哪个算子</strong>。
+        </div>
+
+        <div class="sheet">
+          <div class="row"><div class="k">算子清单</div><div class="v">01 边界 · 02 非法 · 03 重复并发 · 04 中断 · 05 顺序延迟 · 06 时间 · 07 依赖 · 08 篡改 · 09 配置 · 10 容量</div></div>
+          <div class="row"><div class="k">用例</div><div class="v">C1…C6+，每条：前置 · 操作 · 期望 · 算子编号</div></div>
+          <div class="row"><div class="k">断点</div><div class="v">我漏了哪类算子？为什么没想到？</div></div>
+        </div>
+
+        <details class="ans" open>
+          <summary>参考答案（写完再展开）</summary>
+          <div class="ans-body">
+            <div class="case">
+              <div><span class="cid">C1</span>体力接近上限时赠送 <span class="tag p1">算子 01 边界</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">对方体力 99/100，赠送 5 点，规则为「溢出丢弃并提示」</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">赠送</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">对方实收 1 点至 100，溢出 4 点丢弃并提示；赠送方扣 5 点</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C2</span>非法关系 <span class="tag p1">算子 02 非法</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">非好友 / 已删除好友 / 自己赠自己</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">发起赠送 / 抓包重放</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">服务端拒绝，不扣体力，返回明确错误码</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C3</span>重复点击 <span class="tag p0">算子 03 重复并发</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">同一好友，赠送次数充足</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">200ms 内连点 5 次赠送</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">只成功 1 次，只扣 1 次体力，对方只到账 1 次，记录唯一</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C4</span>扣体力后中断 <span class="tag p0">算子 04 中断</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">赠送方体力充足</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">弱网下赠送后立即强杀进程并重连</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">要么补到账、要么退回，不吞不发；重连后状态与扣减一致</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C5</span>回满瞬间到账 <span class="tag p2">算子 05 时序</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">对方体力剩 1 点，1 秒后自然回满</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">在回满同帧收到赠送</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">按规则先回满再入账并溢出提示，不出现 101/100</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C6</span>跨天次数重置 <span class="tag p1">算子 06 时间</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">当日赠送次数已用满</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">服务器 4:59:59 / 5:00:01 各发起一次</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">按服务器时间归属，次数只在新的一天重置一次</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C7</span>对方邮件满 <span class="tag p1">算子 07 依赖失败</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">对方邮件 999+ / 邮件服务超时</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">赠送</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">转系统邮件或拒绝并退回，不吞体力，有可查状态</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C8</span>改包伪造 <span class="tag p0">算子 08 篡改</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">抓包工具就绪</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">改请求里的赠送次数 / 体力值，重放</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">服务端按真实数据校验并拒绝，客户端修改无效</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C9</span>每日上限与文案 <span class="tag p2">算子 09 配置展示</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">配置每日上限 10 次</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">赠送第 10、11 次，核对界面文案</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">第 11 次被拒；界面剩余次数与配置一致</span></div>
+            </div>
+            <div class="case">
+              <div><span class="cid">C10</span>记录很多 <span class="tag p3">算子 10 容量</span></div>
+              <div class="meta-row"><span class="lab">前置</span><span class="val">赠送记录 999+</span></div>
+              <div class="meta-row"><span class="lab">操作</span><span class="val">连续打开关闭列表 50 次并滚动到底</span></div>
+              <div class="meta-row"><span class="lab">期望</span><span class="val">不卡死、不崩溃、内存回落基线</span></div>
+            </div>
+            <div class="callout green" style="margin-top:16px">
+              <span class="ic">✓</span>
+              <div>自查：10 类算子是否每类至少落到 1 条？漏的那类，就是面试官追问「还漏了什么」时你会卡住的地方。</div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- ============ SCORING ANCHOR ============ -->
+    <h3>1.2 评分锚点：同一道签到题，5 分和 7 分差在哪</h3>
+    <p>原稿 1.6 只给了评分尺的档位描述，没给「同一题的对照回答」，所以很难自评。下面用签到题做锚点。</p>
+    <div class="grid2">
+      <div class="card" style="border-top:4px solid #b06a12">
+        <h4 style="margin-top:0">5 分回答（有维度、没落点）</h4>
+        <p class="small">「先确认签到规则，然后测连续签到、断签、补签、领奖、背包满、跨天。按时间、状态、奖励这些维度来。只留三条我选跨天、重复领取、断签重算。」</p>
+        <p class="small"><strong>为什么是 5：</strong>维度名齐、方向对；但没报出一条具体规则，没有一条带前置状态和期望结果，取舍理由只有「容易出问题」。</p>
+      </div>
+      <div class="card" style="border-top:4px solid #2f7d4f">
+        <h4 style="margin-top:0">7 分回答（有规则、有期望、有理由）</h4>
+        <p class="small">「先确认 5 条：5 点还是 0 点重置、补签算不算连续、断一天就重算还是累计断签、第 7 天自动发还是手动领、背包满转邮件还是整单失败。主逻辑是连续天数状态机，辅助是跨天时间轴和领奖数据流。比如 4:59:59 点、5:00:01 服务端处理，必须归同一天且只加 1 天；补签后连续恢复但次数只扣一次；连点领取只发一次。只留三条选跨天归属、补签规则、领奖幂等，分别对应连续天数正确性、核心权益、资损。」</p>
+        <p class="small"><strong>为什么是 7：</strong>规则具体、用例带状态值和期望、取舍对应到风险类别；扣分在没提跨月 / 跨年、没提防改本地时间。</p>
+      </div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:130px">评分项</th><th>5 分卡在哪</th><th>7 分做到什么</th></tr></thead>
+        <tbody>
+          <tr><td>需求澄清</td><td>「确认规则」，0 条具体</td><td>报 5 条具体规则，含口径与临界</td></tr>
+          <tr><td>框架结构</td><td>有维度名，无主次</td><td>先说主逻辑（状态机），再说辅助</td></tr>
+          <tr><td>用例深度</td><td>「测跨天」，无期望</td><td>每条带前置值、操作、可观察期望</td></tr>
+          <tr><td>取舍判断</td><td>选 3 条但理由泛</td><td>3 条对应 3 类风险，说清兜底</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2 ================= -->
+  <section id="s2">
+    <div class="sec-head">
+      <span class="sec-num">增补 02</span>
+      <h2>真图示范：把文字画成模型</h2>
+      <span class="en">Modeling</span>
+    </div>
+
+    <p class="lead">原稿反复要求「先画模型」，但全书没有一张真正的图。这一节给出三张可直接照画的图，并教「从需求文字抠模型」的方法。图不是装饰，<span class="hl">每一条边、每一个失败分支都对应一条用例</span>。</p>
+
+    <h3>2.1 从需求文字抠模型：三步</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:90px">步</th><th style="width:150px">在文字里找什么</th><th>变成模型里的什么</th><th>签到题示例</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td><strong>名词</strong></td><td>对象 / 实体</td><td>连续天数、补签次数、奖励、背包、签到记录</td></tr>
+          <tr><td class="num">2</td><td><strong>动词</strong></td><td>事件 / 状态迁移</td><td>签到、断签、补签、领奖、跨天重置</td></tr>
+          <tr><td class="num">3</td><td><strong>数字与形容词</strong></td><td>状态、边界、阈值</td><td>7 天、1 次补签、5 点重置、背包 100 格</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="ic">!</span>
+      <div>画不出来，通常是名词没找全。把需求里所有名词圈出来，问「它会变吗」——会变的就是状态或计数，不会变的是配置。</div>
+    </div>
+
+    <h3>2.2 图一：抽卡保底状态机</h3>
+    <p>这是原稿 3.2 只用表格描述的模型。画成图后，<strong>每条边就是一条用例</strong>，非法边就是追问点。</p>
+
+    <figure class="fig">
+      <div class="figtitle">图 1 · 抽卡保底状态机（大小保底 + 跨池继承）</div>
+      <svg viewBox="0 0 980 450" role="img" aria-label="抽卡保底状态机">
+        <defs>
+          <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7a"/>
+          </marker>
+          <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#a63d2f"/>
+          </marker>
+        </defs>
+
+        <!-- states -->
+        <g font-family="Noto Sans CJK SC, sans-serif">
+          <rect x="30" y="130" width="150" height="76" rx="10" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.6"/>
+          <text x="105" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">无累计 0</text>
+          <text x="105" y="184" text-anchor="middle" font-size="11.5" fill="#5c6470">首抽基准态</text>
+
+          <rect x="250" y="130" width="170" height="76" rx="10" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.6"/>
+          <text x="335" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">累计中 n</text>
+          <text x="335" y="184" text-anchor="middle" font-size="11.5" fill="#5c6470">1 ≤ n ≤ 89</text>
+
+          <rect x="500" y="130" width="160" height="76" rx="10" fill="#fdf6e7" stroke="#b06a12" stroke-width="1.6"/>
+          <text x="580" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">临界 90</text>
+          <text x="580" y="184" text-anchor="middle" font-size="11.5" fill="#5c6470">下一抽即硬保底</text>
+
+          <rect x="740" y="130" width="200" height="76" rx="10" fill="#fceeeb" stroke="#a63d2f" stroke-width="1.6"/>
+          <text x="840" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">大保底</text>
+          <text x="840" y="184" text-anchor="middle" font-size="11.5" fill="#5c6470">下次必中 UP</text>
+
+          <rect x="390" y="340" width="220" height="60" rx="10" fill="#eef3f8" stroke="#2f5d8a" stroke-width="1.6"/>
+          <text x="500" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">清零 / 复位</text>
+          <text x="500" y="386" text-anchor="middle" font-size="11" fill="#5c6470">计数归 0，记录 +1</text>
+
+          <!-- 跨池继承（虚线） -->
+          <rect x="710" y="26" width="240" height="58" rx="10" fill="#fffaf6" stroke="#a63d2f" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <text x="830" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a63d2f">新卡池（继承 n）</text>
+          <text x="830" y="70" text-anchor="middle" font-size="11" fill="#5c6470">保底标记重置，计数不清零</text>
+        </g>
+
+        <!-- edges -->
+        <g stroke="#5b6b7a" stroke-width="1.6" fill="none">
+          <line x1="180" y1="168" x2="242" y2="168" marker-end="url(#ar1)"/>
+          <line x1="420" y1="168" x2="492" y2="168" marker-end="url(#ar1)"/>
+          <line x1="660" y1="168" x2="732" y2="168" marker-end="url(#ar1)"/>
+          <!-- self loop on B -->
+          <path d="M 370 130 C 370 86, 420 86, 420 130" marker-end="url(#ar1)"/>
+          <!-- B -> A (mid hit) -->
+          <path d="M 300 130 L 300 50 L 105 50 L 105 122" marker-end="url(#ar1)"/>
+          <!-- B -> J (mid hit) -->
+          <path d="M 300 206 L 300 300 L 430 300 L 430 332" marker-end="url(#ar1)"/>
+          <!-- C -> J (UP hit) -->
+          <line x1="580" y1="206" x2="580" y2="332" marker-end="url(#ar1)"/>
+          <!-- D -> J -->
+          <path d="M 840 206 L 840 370 L 618 370" marker-end="url(#ar1)"/>
+          <!-- J -> A (reset) -->
+          <path d="M 390 370 L 105 370 L 105 214" marker-end="url(#ar1)"/>
+        </g>
+        <!-- 跨池虚线 -->
+        <path d="M 580 130 L 580 55 L 702 55" stroke="#a63d2f" stroke-width="1.4" fill="none" stroke-dasharray="6 4" marker-end="url(#arR)"/>
+
+        <!-- 编号徽标：与下方边表行号一一对应 -->
+        <g font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">
+          <circle cx="211" cy="168" r="10" fill="#fff" stroke="#5b6b7a"/><text x="211" y="172" fill="#33475b">1</text>
+          <circle cx="395" cy="79" r="10" fill="#fff" stroke="#5b6b7a"/><text x="395" y="83" fill="#33475b">2</text>
+          <circle cx="456" cy="168" r="10" fill="#fff" stroke="#5b6b7a"/><text x="456" y="172" fill="#33475b">3</text>
+          <circle cx="352" cy="300" r="10" fill="#fff" stroke="#5b6b7a"/><text x="352" y="304" fill="#33475b">4</text>
+          <circle cx="580" cy="272" r="10" fill="#fff" stroke="#5b6b7a"/><text x="580" y="276" fill="#33475b">4</text>
+          <circle cx="696" cy="168" r="10" fill="#fff" stroke="#5b6b7a"/><text x="696" y="172" fill="#33475b">5</text>
+          <circle cx="724" cy="370" r="10" fill="#fff" stroke="#5b6b7a"/><text x="724" y="374" fill="#33475b">6</text>
+          <circle cx="645" cy="55" r="10" fill="#fff" stroke="#a63d2f"/><text x="645" y="59" fill="#a63d2f">7</text>
+        </g>
+
+        <!-- labels -->
+        <g font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#33475b">
+          <text x="200" y="398" text-anchor="middle" fill="#2f5d8a">复位 0</text>
+          <text x="900" y="212" text-anchor="end" fill="#a63d2f" font-size="11">必中后清零</text>
+        </g>
+
+        <!-- illegal note -->
+        <g font-family="Noto Sans CJK SC, sans-serif">
+          <text x="30" y="432" font-size="12" fill="#a63d2f">非法边：过期池请求 → 拒绝且不扣费　｜　计数为负 → 服务端拒绝　｜　跨池 → 按第 7 行规则迁移</text>
+        </g>
+      </svg>
+      <figcaption>图中编号 = 下方边表的行号（同一条边只画一次）。实线为合法迁移，红色虚线为跨池继承，底部为必须验证的非法边。</figcaption>
+    </figure>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:140px">边</th><th style="width:170px">触发</th><th>对应测试点</th><th style="width:58px">优先级</th></tr></thead>
+        <tbody>
+          <tr><td>0 → n</td><td>单抽未出 A</td><td>首次未出，计数 0 → 1；新号从 0 开始</td><td class="num"><span class="tag p2">P2</span></td></tr>
+          <tr><td>n → n+1</td><td>单抽未出 A</td><td>普通递增与界面显示一致；连续 10 次不跳变</td><td class="num"><span class="tag p2">P2</span></td></tr>
+          <tr><td>n → 临界 90</td><td>n=89 再未出</td><td>第 90 抽触发硬保底必得高稀有度</td><td class="num"><span class="tag p0">P0</span></td></tr>
+          <tr><td>任意 n → 0</td><td>中途出 A</td><td>第 30 抽出 A 后计数清零，不残留</td><td class="num"><span class="tag p0">P0</span></td></tr>
+          <tr><td>90 → 大保底</td><td>出非 UP（歪）</td><td>歪后进入大保底，下次必中 UP</td><td class="num"><span class="tag p0">P0</span></td></tr>
+          <tr><td>大保底 → 0</td><td>必中 UP 后</td><td>出 UP 后退出大保底，计数归零</td><td class="num"><span class="tag p0">P0</span></td></tr>
+          <tr><td>跨池迁移</td><td>切同类型卡池</td><td>89 计数继承到新池，再抽 1 次应触发保底</td><td class="num"><span class="tag p0">P0</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.3 图二：支付链路数据流（带失败分支）</h3>
+    <p>原稿 6.3 用文字描述了支付链路，这里画成图，并把五个失败分支标在节点旁。<strong>资金类问题几乎都出在这些分支，不在主流程。</strong></p>
+
+    <figure class="fig">
+      <div class="figtitle">图 2 · 商城支付数据流与失败分支</div>
+      <svg viewBox="0 0 960 660" role="img" aria-label="支付数据流">
+        <defs>
+          <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7a"/>
+          </marker>
+          <marker id="arR2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#a63d2f"/>
+          </marker>
+        </defs>
+
+        <g font-family="Noto Sans CJK SC, sans-serif">
+          <!-- main boxes -->
+          <rect x="100" y="20" width="320" height="54" rx="8" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.5"/>
+          <text x="260" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">客户端下单</text>
+
+          <rect x="100" y="100" width="320" height="54" rx="8" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.5"/>
+          <text x="260" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">服务端创建订单</text>
+          <text x="260" y="143" text-anchor="middle" font-size="11.5" fill="#5c6470">金额 / 商品以服务端为准</text>
+
+          <rect x="100" y="180" width="320" height="54" rx="8" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.5"/>
+          <text x="260" y="212" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">拉起支付渠道</text>
+
+          <rect x="100" y="260" width="320" height="54" rx="8" fill="#fdf6e7" stroke="#b06a12" stroke-width="1.5"/>
+          <text x="260" y="284" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">支付回调</text>
+          <text x="260" y="303" text-anchor="middle" font-size="11.5" fill="#5c6470">验签 · 金额 · 订单状态</text>
+
+          <rect x="100" y="340" width="320" height="54" rx="8" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.5"/>
+          <text x="260" y="372" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">标记已支付</text>
+
+          <rect x="100" y="420" width="320" height="54" rx="8" fill="#fceeeb" stroke="#a63d2f" stroke-width="1.5"/>
+          <text x="260" y="444" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">发货</text>
+          <text x="260" y="463" text-anchor="middle" font-size="11.5" fill="#5c6470">道具 / 货币 / 邮件</text>
+
+          <rect x="100" y="500" width="320" height="54" rx="8" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.5"/>
+          <text x="260" y="532" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">写流水</text>
+
+          <rect x="100" y="580" width="320" height="54" rx="8" fill="#eef3f8" stroke="#2f5d8a" stroke-width="1.5"/>
+          <text x="260" y="612" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">对账 / 补发 / 退款</text>
+
+          <!-- arrows down -->
+          <g stroke="#5b6b7a" stroke-width="1.6" fill="none">
+            <line x1="260" y1="74" x2="260" y2="96" marker-end="url(#ar2)"/>
+            <line x1="260" y1="154" x2="260" y2="176" marker-end="url(#ar2)"/>
+            <line x1="260" y1="234" x2="260" y2="256" marker-end="url(#ar2)"/>
+            <line x1="260" y1="314" x2="260" y2="336" marker-end="url(#ar2)"/>
+            <line x1="260" y1="394" x2="260" y2="416" marker-end="url(#ar2)"/>
+            <line x1="260" y1="474" x2="260" y2="496" marker-end="url(#ar2)"/>
+            <line x1="260" y1="554" x2="260" y2="576" marker-end="url(#ar2)"/>
+          </g>
+
+          <!-- right notes -->
+          <g font-family="Noto Sans CJK SC, sans-serif" font-size="12.5">
+            <rect x="560" y="104" width="370" height="46" rx="7" fill="#fceeeb" stroke="#e0b4ab"/>
+            <text x="574" y="123" fill="#7a2b20">改金额 / 优惠券 / 商品 ID</text>
+            <text x="574" y="141" fill="#7a2b20">→ 服务端按订单校验并拒绝</text>
+
+            <rect x="560" y="255" width="370" height="46" rx="7" fill="#fceeeb" stroke="#e0b4ab"/>
+            <text x="574" y="274" fill="#7a2b20">回调重复 / 延迟 / 乱序</text>
+            <text x="574" y="292" fill="#7a2b20">→ 幂等键 + 状态机只推进一次</text>
+
+            <rect x="560" y="340" width="370" height="46" rx="7" fill="#fceeeb" stroke="#e0b4ab"/>
+            <text x="574" y="359" fill="#7a2b20">支付成功但客户端崩溃</text>
+            <text x="574" y="377" fill="#7a2b20">→ 以服务端回调为准，重登可查</text>
+
+            <rect x="560" y="420" width="370" height="46" rx="7" fill="#fceeeb" stroke="#e0b4ab"/>
+            <text x="574" y="439" fill="#7a2b20">发货失败 / 超时</text>
+            <text x="574" y="457" fill="#7a2b20">→ 待补发队列，重试幂等</text>
+
+            <rect x="560" y="580" width="370" height="46" rx="7" fill="#fceeeb" stroke="#e0b4ab"/>
+            <text x="574" y="599" fill="#7a2b20">订单超时关闭却支付成功</text>
+            <text x="574" y="617" fill="#7a2b20">→ 补发或原路退款，结果唯一</text>
+          </g>
+
+          <!-- dashed arrows to notes -->
+          <g stroke="#a63d2f" stroke-width="1.3" stroke-dasharray="5 4" fill="none">
+            <line x1="420" y1="127" x2="552" y2="127" marker-end="url(#arR2)"/>
+            <line x1="420" y1="287" x2="552" y2="278" marker-end="url(#arR2)"/>
+            <line x1="420" y1="367" x2="552" y2="363" marker-end="url(#arR2)"/>
+            <line x1="420" y1="447" x2="552" y2="443" marker-end="url(#arR2)"/>
+            <line x1="420" y1="607" x2="552" y2="603" marker-end="url(#arR2)"/>
+          </g>
+        </g>
+      </svg>
+      <figcaption>左侧实线 = 正常数据流；右侧红色虚线 = 失败分支。每个失败分支都必须有：谁补偿、多久补、怎么查、如何对账。</figcaption>
+    </figure>
+
+    <h3>2.4 图三：跨天时间轴（测「那一瞬」）</h3>
+    <p>时间轴模型的读法是：<strong>临界点两侧各 1 秒 + 跨过临界点的处理中请求 + 客户端与服务器时间不一致</strong>，四处都要造。</p>
+
+    <figure class="fig">
+      <div class="figtitle">图 3 · 每日签到跨天时间轴（5:00 重置）</div>
+      <svg viewBox="0 0 960 250" role="img" aria-label="跨天时间轴">
+        <g font-family="Noto Sans CJK SC, sans-serif">
+          <!-- axis -->
+          <line x1="60" y1="140" x2="900" y2="140" stroke="#5b6b7a" stroke-width="2"/>
+          <!-- critical window -->
+          <rect x="200" y="128" width="360" height="24" fill="#fceeeb" opacity="0.85"/>
+          <text x="380" y="122" text-anchor="middle" font-size="12" fill="#a63d2f">临界窗口（重点造数区）</text>
+
+          <!-- ticks -->
+          <g stroke="#5b6b7a" stroke-width="1.6">
+            <line x1="60" y1="132" x2="60" y2="148"/>
+            <line x1="200" y1="126" x2="200" y2="154"/>
+            <line x1="380" y1="126" x2="380" y2="154"/>
+            <line x1="560" y1="126" x2="560" y2="154"/>
+            <line x1="740" y1="126" x2="740" y2="154"/>
+            <line x1="860" y1="132" x2="860" y2="148"/>
+          </g>
+          <g font-size="12.5" fill="#1b1b1f">
+            <text x="60" y="172" text-anchor="middle">T−10s</text>
+            <text x="200" y="172" text-anchor="middle">4:59:59</text>
+            <text x="380" y="172" text-anchor="middle">5:00:00</text>
+            <text x="560" y="172" text-anchor="middle">5:00:01</text>
+            <text x="740" y="172" text-anchor="middle">断网跨 5:00</text>
+            <text x="860" y="172" text-anchor="middle">本地≠服务器</text>
+          </g>
+          <g font-size="11.5" fill="#5c6470">
+            <text x="200" y="196" text-anchor="middle">点击，应归前一天</text>
+            <text x="380" y="196" text-anchor="middle">重置瞬间，不重复算</text>
+            <text x="560" y="196" text-anchor="middle">服务端处理，按受理时间</text>
+            <text x="740" y="196" text-anchor="middle">重连后状态以谁为准</text>
+            <text x="860" y="196" text-anchor="middle">改本地时间不能提前领</text>
+          </g>
+          <!-- markers -->
+          <g fill="#a63d2f">
+            <circle cx="200" cy="140" r="5"/>
+            <circle cx="380" cy="140" r="5"/>
+            <circle cx="560" cy="140" r="5"/>
+            <circle cx="740" cy="140" r="5"/>
+            <circle cx="860" cy="140" r="5"/>
+          </g>
+          <text x="480" y="232" text-anchor="middle" font-size="12" fill="#a63d2f">
+            原则：所有归属以服务器时间为准；测试用改服务器时间 / GM 指令，不靠改本地时间碰运气
+          </text>
+        </g>
+      </svg>
+      <figcaption>每个标记点 = 1 条用例；「临界窗口」内的处理中请求，是最容易被漏掉的跨天 bug。</figcaption>
+    </figure>
+
+    <div class="callout green">
+      <span class="ic">✓</span>
+      <div>画完三张图的自检：状态机是否有非法边？数据流是否每个失败分支都写了「谁补偿」？时间轴是否覆盖了处理中请求？三问都答得出，模型才算画完。</div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 3 ================= -->
+  <section id="s3">
+    <div class="sec-head">
+      <span class="sec-num">增补 03</span>
+      <h2>对象 × 算子覆盖清单</h2>
+      <span class="en">Coverage Matrix</span>
+    </div>
+
+    <p class="lead">原稿 Q4 说「10 类算子对关键对象逐项过过，清单可见」，但没给清单。这里给出模板：<span class="hl">行 = 模型里的对象 / 状态迁移 / 时间点，列 = 10 类算子</span>。空格就是覆盖缺口。</p>
+
+    <h3>3.1 空模板（复制到你的用例文档里）</h3>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:150px">对象 \ 算子</th>
+            <th class="num">01 边界</th><th class="num">02 非法</th><th class="num">03 重复并发</th><th class="num">04 中断</th><th class="num">05 顺序延迟</th>
+            <th class="num">06 时间</th><th class="num">07 依赖</th><th class="num">08 篡改</th><th class="num">09 配置展示</th><th class="num">10 容量</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>货币</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>保底计数</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>抽卡记录</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>订单</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>邮件</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>每条状态迁移</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>每个时间点</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>概率配置</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">每格填「用例编号」，不适用填 N/A 并写理由。空格只有两种合法状态：已覆盖，或已进风险清单。</p>
+
+    <h3>3.2 填好的示例：抽卡功能（节选）</h3>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:120px">对象 \ 算子</th>
+            <th>01 边界</th><th>02 非法</th><th>03 重复并发</th><th>04 中断</th><th>06 时间</th><th>08 篡改</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>货币</strong></td>
+            <td>C-货币-01 差 1 / 刚好 / 多 1</td>
+            <td>C-货币-02 负值、超大值</td>
+            <td><span class="tag p0">★</span>C-货币-03 并发扣同一份</td>
+            <td><span class="tag p0">★</span>C-货币-04 扣费后强杀</td>
+            <td>—</td>
+            <td><span class="tag p0">★</span>C-货币-08 改包改余额</td>
+          </tr>
+          <tr>
+            <td><strong>保底计数</strong></td>
+            <td><span class="tag p0">★</span>C-保底-01 89/90/91</td>
+            <td>C-保底-02 负计数、新号</td>
+            <td><span class="tag p0">★</span>C-保底-03 连点只推进一次</td>
+            <td><span class="tag p0">★</span>C-保底-04 强杀后计数不丢</td>
+            <td><span class="tag p0">★</span>C-保底-06 跨池 / 跨天继承</td>
+            <td>C-保底-08 改计数无效</td>
+          </tr>
+          <tr>
+            <td><strong>订单</strong></td>
+            <td>C-订单-01 金额边界</td>
+            <td>C-订单-02 非法状态流转</td>
+            <td><span class="tag p0">★</span>C-订单-03 重复回调</td>
+            <td><span class="tag p0">★</span>C-订单-04 支付中崩溃</td>
+            <td><span class="tag p0">★</span>C-订单-06 超时关闭临界</td>
+            <td><span class="tag p0">★</span>C-订单-08 改金额 / 商品 ID</td>
+          </tr>
+          <tr>
+            <td><strong>抽卡记录</strong></td>
+            <td>C-记录-01 记录条数上限</td>
+            <td>N/A 记录不涉及非法输入</td>
+            <td>C-记录-03 并发写入顺序</td>
+            <td>C-记录-04 写入失败可查</td>
+            <td>C-记录-06 跨天时间归属</td>
+            <td>C-记录-08 记录可被篡改？</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><span class="tag p0">★</span> = 高风险格（资损 / 合规 / 可被刷 / 主流程），必须非空且优先级 P0；N/A 必须写理由，不能空着。</p>
+
+    <h3>3.3 判定规则与使用流程</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:150px">格子状态</th><th>含义</th><th>动作</th></tr></thead>
+        <tbody>
+          <tr><td>填了用例编号</td><td>已覆盖</td><td>用例必须带前置、操作、期望，能复算</td></tr>
+          <tr><td>N/A + 理由</td><td>该算子不适用此对象</td><td>理由要具体，例如「记录只写不读，无非法输入面」</td></tr>
+          <tr><td>空白</td><td>未覆盖，也没论证</td><td>补用例，或写进风险清单并由负责人书面确认</td></tr>
+          <tr><td>★ 且空白</td><td>高风险缺口</td><td>不允许上线；必须补 P0 用例</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout blue">
+      <span class="ic">i</span>
+      <div><strong>评审时怎么用：</strong>把这张表投到屏幕上，逐格问「这条用例在哪」。面试时被追问「还漏了什么」，你就按列从左扫到右，说「我逐对象过了 10 类算子，这里 XX 是 N/A，因为……」，比空说「都覆盖了」有力得多。</div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 4 ================= -->
+  <section id="s4">
+    <div class="sec-head">
+      <span class="sec-num">增补 04</span>
+      <h2>提单 / 定级 / 回归 / 复盘</h2>
+      <span class="en">Defect Loop</span>
+    </div>
+
+    <p class="lead">原稿把「提单可复现、定级有依据、修复有回归、上线有复盘」列为过关标准，却没教怎么做。这四件事是「闭环表达」的骨架，也是二面项目追问最常钻的地方。</p>
+
+    <h3>4.1 Bug 报告模板（字段 + 填写示例）</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:120px">字段</th><th style="width:300px">填写要求</th><th>示例（技能 CD 重置）</th></tr></thead>
+        <tbody>
+          <tr><td>标题</td><td>模块 + 条件 + 现象，一句话可检索</td><td>【战斗】弱网掉线重连后技能 CD 被重置为 0，可反复断网刷技能</td></tr>
+          <tr><td>环境</td><td>版本 / 机型 / 系统 / 网络 / 账号</td><td>v1.8.3 · iPhone 13 · iOS 17 · Wi-Fi 切 4G · 测试号 A</td></tr>
+          <tr><td>前置</td><td>带具体状态值，能复现的初始条件</td><td>技能 Q 已释放，剩余 CD 6s；战斗进行中</td></tr>
+          <tr><td>步骤</td><td>单步、可执行、编号</td><td>1. 释放 Q；2. 断网 10s；3. 重连；4. 观察 CD</td></tr>
+          <tr><td>期望 / 实际</td><td>期望写规则依据，实际写可观察现象</td><td>期望剩余 CD ≈ 6s；实际 CD 显示 0，可立即再放</td></tr>
+          <tr><td>频率</td><td>必现 / 偶现（x/10）</td><td>必现（10/10）；仅弱网重连路径</td></tr>
+          <tr><td>证据</td><td>录屏、日志、抓包、trace_id</td><td>录屏 1 段；服务端日志 trace_id=xxx；抓包 1 份</td></tr>
+          <tr><td>影响与定级</td><td>影响面 + 是否资损 / 合规 / 可刷</td><td>影响 PVP 公平、可被刷；定级 P0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout red">
+      <span class="ic">!</span>
+      <div>最容易漏的是<strong>「期望」的依据</strong>：不写「按规则应为 X」，开发就会说「这是表现问题」。期望后面永远跟一句规则出处（文档章节 / 配置表 / 协议字段）。</div>
+    </div>
+
+    <h3>4.2 严重级别 P0–P3（判定表）</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:64px">级别</th><th style="width:190px">判定标准</th><th style="width:200px">典型例子</th><th>处理与上线</th></tr></thead>
+        <tbody>
+          <tr><td class="num"><span class="tag p0">P0</span></td><td>资损、崩溃、数据丢失、主流程阻断、安全漏洞可被利用、合规违规</td><td>重复发奖、扣款未到账、登录不可用、概率公示不一致</td><td>立即修；未修复<strong>阻断上线</strong></td></tr>
+          <tr><td class="num"><span class="tag p1">P1</span></td><td>核心功能错误，但有绕过；重要模块不可用</td><td>十连中途出货剩余抽数不结算、补签不恢复连续</td><td>本版本必修；可带条件上线需负责人确认</td></tr>
+          <tr><td class="num"><span class="tag p2">P2</span></td><td>次要功能错误、边界问题、体验缺陷</td><td>记录展示延迟、红点不消失、动画卡顿</td><td>排期修；可延后</td></tr>
+          <tr><td class="num"><span class="tag p3">P3</span></td><td>文案、UI、提示、轻微体验</td><td>错别字、对齐、提示语不准确</td><td>随版本修；可上线</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">级别看「后果」，优先级看「频率 × 影响 × 版本阶段」。P0 一定高优；P3 若在大版本前也可能被临时提级。面试时说清「级别由后果定，优先级由排期定」，比只会背 P0–P3 更专业。</p>
+
+    <h3>4.3 回归清单模板</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:130px">改动点</th><th style="width:200px">调用链 / 上下游</th><th style="width:180px">数据 / 配置依赖</th><th>回归范围与顺序</th></tr></thead>
+        <tbody>
+          <tr><td>保底计数逻辑</td><td>抽卡 → 扣费 → 随机 → 发奖 → 记录</td><td>卡池配置、概率表、保底阈值</td><td>冒烟：单抽 / 十连各 1 次 → 关联：跨池、临界 89/90/91 → 全量：抽卡记录与对账</td></tr>
+          <tr><td>支付回调幂等</td><td>下单 → 回调 → 标记 → 发货 → 流水</td><td>订单表、发货表、渠道配置</td><td>冒烟：正常支付 1 单 → 关联：重复 / 延迟 / 取消后到账 → 全量：对账</td></tr>
+          <tr><td>签到跨天</td><td>签到 → 状态 → 发奖 → 邮件</td><td>重置时间配置、补签次数</td><td>冒烟：正常签到 → 关联：跨天 / 补签 / 背包满 → 全量：连续 7 天</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">顺序原则：<strong>先冒烟核心链路，再关联改动，最后全量</strong>；只测改动点会漏上下游，盲目全量则浪费。改动的数据 / 配置依赖必须列出来，否则会漏「配置回滚」场景。</p>
+
+    <h3>4.4 上线复盘模板（5 Why）</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:120px">项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>时间线</td><td>发现 → 定位 → 修复 → 验证 → 上线，各节点时间与负责人</td></tr>
+          <tr><td>影响面</td><td>受影响用户数、资损金额、客诉量、是否可回滚</td></tr>
+          <tr><td>根因（5 Why）</td><td>现象 → 为什么 → 为什么 → …… 直到流程或设计层</td></tr>
+          <tr><td>处置</td><td>止血措施、补偿方案、回滚与否</td></tr>
+          <tr><td>改进项</td><td>每条带 owner 与验收标准：补用例 / 加监控 / 改流程 / 加校验</td></tr>
+          <tr><td>预防</td><td>沉淀进用例库、档位表、评审清单，下次同类问题可拦截</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><strong>5 Why 示例：</strong>重复发奖 → 为什么？回调重复执行 → 为什么？发货接口无幂等键 → 为什么？评审没检查幂等 → 为什么？用例只测了正常回调 → 改进：支付用例模板增加「重复 / 延迟 / 乱序」三件套。</p>
+  </section>
+
+  <!-- ================= SECTION 5 ================= -->
+  <section id="s5">
+    <div class="sec-head">
+      <span class="sec-num">增补 05</span>
+      <h2>服务端验证三件套</h2>
+      <span class="en">Server-side Proof</span>
+    </div>
+
+    <p class="lead">原稿承认反馈里有「技术深度不够」，却整本没教怎么验证服务端。面试里一句「你怎么证明服务端是对的」，比背十个维度更能区分真假。这一节给最小可操作的三件套：<span class="hl">GM 造数 → 抓包重放 → 日志 / 对账</span>。</p>
+
+    <h3>5.1 三件套总览</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:110px">件</th><th style="width:170px">解决什么问题</th><th>关键动作</th><th style="width:130px">产出证据</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GM 造数</strong></td><td>把状态推到临界点</td><td>改货币、设保底 89、改服务器时间、发道具 / 邮件、置订单状态</td><td>造数前后截图 + trace_id</td></tr>
+          <tr><td><strong>抓包重放</strong></td><td>绕过 UI，验证服务端校验</td><td>Charles / mitmproxy 抓请求 → 改参数 → 重放 / 并发</td><td>请求 / 响应报文、重复次数</td></tr>
+          <tr><td><strong>日志 / 对账</strong></td><td>证明数据一致、可追溯</td><td>查订单表、发货表、货币流水、抽卡记录，按 trace_id 串联</td><td>SQL 结果、对账差异表</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.2 GM / 指令造数</h3>
+    <p>面试不用背具体指令名（各项目不同），要能说清<strong>「能造什么、造完怎么自检」</strong>。</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:150px">要造的状态</th><th>常见手段</th><th>自检点</th></tr></thead>
+        <tbody>
+          <tr><td>货币临界</td><td>GM 发货币 / 扣到差 1</td><td>造完查一次余额，避免造数本身触发异常</td></tr>
+          <tr><td>保底 89</td><td>GM 设保底计数</td><td>确认客户端显示与服务端计数一致</td></tr>
+          <tr><td>服务器时间</td><td>改测试服时间 / 时间偏移指令</td><td>确认客户端拉的是服务器时间，不是本地</td></tr>
+          <tr><td>订单状态</td><td>GM 把订单置为已支付 / 待补发</td><td>确认状态机允许该迁移，否则造数无效</td></tr>
+          <tr><td>背包 / 邮件满</td><td>GM 填满格子 / 邮件</td><td>确认容量与配置一致</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="ic">!</span>
+      <div>造数只用于<strong>把状态推到临界</strong>，不能代替真实路径验证。面试话术：「我用 GM 把保底设到 89，再走真实单抽，验证触发与清零；造数只负责起点，结果必须走真实链路。」</div>
+    </div>
+
+    <h3>5.3 抓包与重放（Charles / mitmproxy）</h3>
+    <div class="grid2">
+      <div class="card blue">
+        <h4 style="margin-top:0">Charles（图形化，适合演示）</h4>
+        <ol class="tight small">
+          <li>手机与电脑同网，Wi-Fi 代理指向电脑 IP:8888；</li>
+          <li>手机浏览器访问 <code>chls.pro/ssl</code> 装证书，iOS 还需在「证书信任设置」里手动信任；</li>
+          <li>Proxy → SSL Proxying Settings 添加目标域名，才能看到 HTTPS 明文；</li>
+          <li>Throttle 设延迟 / 丢包 / 带宽，模拟弱网；</li>
+          <li>右键请求 → <strong>Repeat</strong> 重放；或用 Rewrite / Breakpoints 改参数后放行。</li>
+        </ol>
+      </div>
+      <div class="card blue">
+        <h4 style="margin-top:0">mitmproxy（命令行，适合批量）</h4>
+        <ol class="tight small">
+          <li>启动 <code>mitmproxy -p 8080</code>，手机代理指向电脑:8080；</li>
+          <li>访问 <code>mitm.it</code> 装证书；</li>
+          <li>列表里选中请求，<code>r</code> 重放、<code>e</code> 编辑、<code>f</code> 过滤；</li>
+          <li>批量并发用 <code>mitmdump -S replay.py</code> 写脚本重放；</li>
+          <li>结合 <code>--set connection_strategy=lazy</code> 模拟延迟。</li>
+        </ol>
+      </div>
+    </div>
+    <p class="small muted">注意：部分游戏有 SSL Pinning，普通代理看不到明文，需要额外绕过手段；面试时说明「知道有 Pinning，通常找开发要测试包或关掉校验」，比假装能抓更可信。</p>
+
+    <h3>5.4 改包验证服务端校验（完整示例）</h3>
+    <p>目标：证明「客户端改数据无效，服务端才是最终裁决」。以抽卡为例。</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:48px">步</th><th style="width:180px">动作</th><th>观察 / 期望</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>抓一次单抽请求</td><td>记录请求体：卡池 ID、抽卡次数、货币类型、trace_id</td></tr>
+          <tr><td class="num">2</td><td>改 <code>count</code> 为 100 或改货币余额</td><td>重放后服务端应拒绝：次数非法 / 余额不足</td></tr>
+          <tr><td class="num">3</td><td>改 <code>poolId</code> 为已过期池</td><td>拒绝且<strong>不扣费</strong></td></tr>
+          <tr><td class="num">4</td><td>同一请求并发重放 5 次</td><td>只成功 1 次，只扣 1 次费，记录唯一</td></tr>
+          <tr><td class="num">5</td><td>改支付回调金额 6 元 → 0.01 元</td><td>服务端按订单金额校验并拒绝，不发货</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout green">
+      <span class="ic">✓</span>
+      <div>面试可直接说：「我不只看按钮置灰，会抓包改次数和货币重放，确认服务端按真实数据校验；再并发重放验证幂等键。」这句话背后就是上面 5 步。</div>
+    </div>
+
+    <h3>5.5 日志 / DB 对账：查什么、对什么</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:140px">表 / 日志</th><th>关键字段</th><th>对账用途</th></tr></thead>
+        <tbody>
+          <tr><td>订单表</td><td>order_id、uid、amount、status、pay_time</td><td>订单状态是否只推进一次；金额是否与商品一致</td></tr>
+          <tr><td>发货表</td><td>delivery_id、order_id、item、status</td><td>一单一发；重复回调不产生第二条</td></tr>
+          <tr><td>货币流水</td><td>uid、delta、reason、trace_id</td><td>余额变化 = 流水之和；无凭空增减</td></tr>
+          <tr><td>抽卡记录</td><td>uid、pool、result、pity_before/after、trace_id</td><td>保底前后计数可复算；结果与发奖一致</td></tr>
+          <tr><td>服务端日志</td><td>trace_id、错误码、耗时</td><td>把一次请求从入口到落库串起来定位</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><strong>三条对账等式：</strong>① 已支付订单数 = 已发货订单数（允许在途，但要在待补发队列里）；② 货币余额变动 = 流水 delta 之和；③ 抽卡记录条数 = 扣费次数 = 发奖次数。任一条不等，就是 P0 线索。</p>
+
+    <h3>5.6 一页速查</h3>
+    <div class="card soft">
+      <ul class="tight">
+        <li><strong>要证明服务端对：</strong>改包重放 + 并发重放 + 查记录唯一。</li>
+        <li><strong>要证明数据一致：</strong>trace_id 串订单、发货、流水、记录，跑三条对账等式。</li>
+        <li><strong>要证明边界：</strong>GM 造临界态，再走真实链路，不直接改结果。</li>
+        <li><strong>要证明弱网：</strong>Charles / mitmproxy 设档位，重点测「事务中间态」而非「断网提示」。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 6 ================= -->
+  <section id="s6">
+    <div class="sec-head">
+      <span class="sec-num">增补 06</span>
+      <h2>全流程示范：商城购买与支付</h2>
+      <span class="en">Full Walkthrough</span>
+    </div>
+
+    <p class="lead">这是原稿缺的「一道题从头走到尾」：澄清 → 建模 → 算子 → 四段式用例 → 取舍 → 90 秒口述。用支付题，因为它同时覆盖资损、幂等、时序、篡改，是最能体现「逻辑性」的场景。</p>
+
+    <h3>6.1 第 1 步：复述与澄清</h3>
+    <div class="card blue">
+      <p><strong>复述模板：</strong>这是玩家在商城页，通过「购买」按钮，用真实货币购买礼包；系统需要创建订单、拉起支付渠道、按回调结果发货，并保证订单状态、发货记录、货币流水三者一致。</p>
+    </div>
+    <p><strong>澄清 8 问（每问都能改变测法）：</strong></p>
+    <ol class="tight small">
+      <li>支持哪些支付渠道？各渠道回调格式与签名是否一致？</li>
+      <li>金额与币种以哪端为准？是否有汇率 / 地区差异？</li>
+      <li>优惠券、首充、活动折扣如何叠加？互斥规则是什么？</li>
+      <li>订单超时多久关闭？关闭后支付成功怎么处理？</li>
+      <li>发货内容是道具 / 货币 / 邮件？背包满怎么办？</li>
+      <li>退款规则与入口？退款后道具是否回收？</li>
+      <li>是否有补单 / 对账机制？T+1 还是实时？</li>
+      <li>防重与风控：同一用户高频下单、跨区下单如何处理？</li>
+    </ol>
+
+    <h3>6.2 第 2 步：建模</h3>
+    <p>直接复用 <a href="#s2">图 2 支付数据流</a>，再补一张订单状态机：</p>
+    <pre class="diagram">待创建 → 待支付 → 支付中 → 已支付 → 发货中 → 已发货
+                    │           │         └─ 发货失败 → 待补发 / 补偿队列
+                    ├─ 用户取消 → 已关闭
+                    └─ 超时未付 → 已关闭
+已支付 / 已发货 → 退款中 → 已退款
+
+<span class="r">非法边：已关闭订单收到成功回调（必须补发或退款，不能静默丢弃）</span>
+<span class="r">        已发货订单再次收到同一回调（幂等返回成功，不重复发货）</span></pre>
+
+    <h3>6.3 第 3 步：算子推演</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:150px">算子</th><th>推导出的测试点</th><th style="width:56px">优先级</th></tr></thead>
+        <tbody>
+          <tr><td>01 边界极值</td><td>金额 0.01 / 6 / 648；优惠后为 0；余额刚好 / 差 1</td><td class="num"><span class="tag p1">P1</span></td></tr>
+          <tr><td>02 非法状态</td><td>已关闭订单发起支付；未登录下单；非法商品 ID</td><td class="num"><span class="tag p1">P1</span></td></tr>
+          <tr><td>03 重复并发</td><td>同一回调连发 3 次；并发下单；连点购买</td><td class="num"><span class="tag p0">P0</span></td></tr>
+          <tr><td>04 中断</td><td>支付中强杀；发货前崩溃；切后台回来</td><td class="num"><span class="tag p0">P0</span></td></tr>
+          <tr><td>05 顺序延迟</td><td>回调延迟 30s；乱序；旧回调晚到；补偿晚于手动领取</td><td class="num"><span class="tag p0">P0</span></td></tr>
+          <tr><td>06 时间临界</td><td>订单关闭前 1 秒支付成功；跨天订单归属</td><td class="num"><span class="tag p0">P0</span></td></tr>
+          <tr><td>07 依赖失败</td><td>发货接口超时；渠道回调丢失；DB 主从延迟</td><td class="num"><span class="tag p0">P0</span></td></tr>
+          <tr><td>08 篡改</td><td>改金额、商品 ID、优惠券、订单号</td><td class="num"><span class="tag p0">P0</span></td></tr>
+          <tr><td>09 配置展示</td><td>价格展示与实际扣款一致；折扣文案与实际一致</td><td class="num"><span class="tag p2">P2</span></td></tr>
+          <tr><td>10 容量长时</td><td>大量订单并发；对账任务大数据量；长时压测</td><td class="num"><span class="tag p2">P2</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.4 第 4 步：8 条四段式用例</h3>
+    <div class="case">
+      <div><span class="cid">C1</span>重复回调幂等 <span class="tag p0">P0</span></div>
+      <div class="meta-row"><span class="lab">前置</span><span class="val">订单已支付、未发货；同一成功回调可重放</span></div>
+      <div class="meta-row"><span class="lab">操作</span><span class="val">同一回调连发 3 次（含并发 2 次）</span></div>
+      <div class="meta-row"><span class="lab">期望</span><span class="val">只发货一次；订单状态只推进一次；发货记录唯一；对账一致</span></div>
+    </div>
+    <div class="case">
+      <div><span class="cid">C2</span>发货超时补发 <span class="tag p0">P0</span></div>
+      <div class="meta-row"><span class="lab">前置</span><span class="val">订单已支付；发货接口模拟超时 3 次后恢复</span></div>
+      <div class="meta-row"><span class="lab">操作</span><span class="val">等待系统重试 / 触发补单</span></div>
+      <div class="meta-row"><span class="lab">期望</span><span class="val">订单不进入假「已发货」；进入待补发队列；最终恰好发一次；玩家可查处理中</span></div>
+    </div>
+    <div class="case">
+      <div><span class="cid">C3</span>取消后到账 <span class="tag p0">P0</span></div>
+      <div class="meta-row"><span class="lab">前置</span><span class="val">客户端取消支付，但渠道实际扣款成功</span></div>
+      <div class="meta-row"><span class="lab">操作</span><span class="val">渠道回调到达</span></div>
+      <div class="meta-row"><span class="lab">期望</span><span class="val">以渠道回调为准：补发或自动退款；不吞钱；有记录可查</span></div>
+    </div>
+    <div class="case">
+      <div><span class="cid">C4</span>篡改金额 <span class="tag p0">P0</span></div>
+      <div class="meta-row"><span class="lab">前置</span><span class="val">抓包工具就绪，商品原价 6 元</span></div>
+      <div class="meta-row"><span class="lab">操作</span><span class="val">改包把金额改成 0.01 元 / 改商品 ID</span></div>
+      <div class="meta-row"><span class="lab">期望</span><span class="val">服务端按订单金额校验并拒绝；不发货；记录异常请求</span></div>
+    </div>
+    <div class="case">
+      <div><span class="cid">C5</span>超时关闭临界 <span class="tag p0">P0</span></div>
+      <div class="meta-row"><span class="lab">前置</span><span class="val">订单 30 分钟超时，剩余 1 秒</span></div>
+      <div class="meta-row"><span class="lab">操作</span><span class="val">关闭前 1 秒支付成功，回调在关闭后到达</span></div>
+      <div class="meta-row"><span class="lab">期望</span><span class="val">按状态机处理：补发或原路退款；结果唯一且可查；不出现已关闭又已发货</span></div>
+    </div>
+    <div class="case">
+      <div><span class="cid">C6</span>并发下单 <span class="tag p1">P1</span></div>
+      <div class="meta-row"><span class="lab">前置</span><span class="val">同一账号余额仅够 1 单</span></div>
+      <div class="meta-row"><span class="lab">操作</span><span class="val">200ms 内连点购买 5 次</span></div>
+      <div class="meta-row"><span class="lab">期望</span><span class="val">只成功 1 单；其余提示余额不足 / 重复下单；订单唯一</span></div>
+    </div>
+    <div class="case">
+      <div><span class="cid">C7</span>退款流程 <span class="tag p1">P1</span></div>
+      <div class="meta-row"><span class="lab">前置</span><span class="val">订单已发货，道具已入包</span></div>
+      <div class="meta-row"><span class="lab">操作</span><span class="val">发起退款</span></div>
+      <div class="meta-row"><span class="lab">期望</span><span class="val">退款中 → 已退款；道具按规则回收或标记；重复退款请求幂等</span></div>
+    </div>
+    <div class="case">
+      <div><span class="cid">C8</span>T+1 对账差异 <span class="tag p1">P1</span></div>
+      <div class="meta-row"><span class="lab">前置</span><span class="val">构造 1 笔「渠道已扣款、本地无订单」的差异</span></div>
+      <div class="meta-row"><span class="lab">操作</span><span class="val">运行对账任务</span></div>
+      <div class="meta-row"><span class="lab">期望</span><span class="val">差异单进入人工处理队列；不自动重复发货；有告警</span></div>
+    </div>
+
+    <h3>6.5 第 5 步：取舍与 90 秒口述</h3>
+    <div class="card accent">
+      <p><strong>只留 3 条：</strong></p>
+      <ol class="tight">
+        <li><strong>C1 重复回调幂等：</strong>直接对应资损，且可被重放放大，最高优先。</li>
+        <li><strong>C2 发货超时补发：</strong>半成功是资金链路最常见的漏点，不补就吞钱。</li>
+        <li><strong>C4 篡改金额：</strong>服务端信任边界，改包即可利用，属安全与资损双重风险。</li>
+      </ol>
+      <p class="small muted">其余（退款、对账、并发下单、展示）交给回归、自动化对账与线上监控兜底。</p>
+    </div>
+    <div class="card">
+      <p><strong>90 秒口述逐字稿：</strong></p>
+      <p class="small">「我先确认五件事：支付渠道有哪些、金额以哪端为准、优惠怎么叠加、订单超时多久、退款和补单规则。这个功能我按订单状态机 + 支付数据流来看，主逻辑是状态机，辅助是幂等、时序和信任边界。</p>
+      <p class="small">具体点三条：第一，同一成功回调连发三次，只能发一次货，订单只推进一次；第二，发货接口超时进入待补发队列，重试后恰好发一次，不能出现假已发货；第三，改包把 6 元改成 0.01 元，服务端必须按订单金额拒绝。如果只留三条，我选重复回调、发货超时、篡改金额，分别对应资损、半成功吞钱、信任边界。其余用对账和监控兜底，未覆盖项列风险清单请负责人确认。」</p>
+    </div>
+
+    <h3>6.6 自评表</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:150px">评分项</th><th>本题的及格线</th><th class="num" style="width:90px">自评（0–10）</th></tr></thead>
+        <tbody>
+          <tr><td>需求澄清</td><td>报出 ≥ 5 条具体规则，含金额口径与超时</td><td></td></tr>
+          <tr><td>框架结构</td><td>先说订单状态机，再说数据流与辅助逻辑</td><td></td></tr>
+          <tr><td>用例深度</td><td>8 条均带前置、操作、可观察期望</td><td></td></tr>
+          <tr><td>取舍判断</td><td>3 条对应资损 / 半成功 / 篡改，说明兜底</td><td></td></tr>
+          <tr><td>表达闭环</td><td>90 秒内讲完，有数字、有理由、能收口</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer style="border-top:1px solid var(--line);margin-top:20px;padding-top:22px;font-size:13px;color:var(--muted)">
+    <p><strong>与原稿的对应：</strong>增补一 ↔ 第 3、4 章练习；增补二 ↔ 3.2 建模；增补三 ↔ 第 3 章 / Q4 覆盖；增补四 ↔ 第 1 章闭环标准；增补五 ↔ 第 1 章「技术深度」；增补六 ↔ 第 6 章示范。</p>
+    <p>本增补稿与《游戏测试面试 · 测试逻辑性学习手册》配套使用。数值与规则均为教学示例，面试时请替换为真实项目口径。</p>
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var btn = document.getElementById('toggleAll');
+    var open = false;
+    btn.addEventListener('click', function(){
+      open = !open;
+      document.querySelectorAll('details.ans').forEach(function(d){ d.open = open; });
+      btn.textContent = open ? '收起全部答案' : '展开全部答案';
+    });
+  })();
+</script>
+</body>
+</html>

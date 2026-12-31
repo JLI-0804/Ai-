@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>第二部分 · 分隔页</title>
+<style>
+  @page{size:A4;margin:0;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Noto Sans CJK SC",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .sheet{
+    width:210mm;height:297mm;overflow:hidden;
+    background:
+      radial-gradient(760px 420px at 88% 10%, rgba(47,93,138,.28), transparent 62%),
+      radial-gradient(620px 380px at 4% 92%, rgba(166,61,47,.20), transparent 58%),
+      linear-gradient(160deg,#20242c 0%,#141519 60%,#191d23 100%);
+    color:#e9e6df;padding:30mm 22mm;display:flex;flex-direction:column;
+  }
+  .partno{font-size:9.5pt;letter-spacing:.34em;color:#b9b2a4;}
+  .hairline{width:26mm;height:2.4pt;background:#a63d2f;margin:8mm 0 7mm;}
+  h1{font-family:"Noto Serif CJK SC",serif;font-size:40pt;line-height:1.3;font-weight:700;}
+  h1 small{display:block;font-size:15pt;font-weight:400;color:#b9b2a4;letter-spacing:.1em;margin-top:4mm;}
+  .lead{margin-top:7mm;font-size:10.5pt;line-height:1.95;color:#cfc9bd;max-width:150mm;}
+  .lead b{color:#e6c9a8;font-weight:600;}
+  ul{list-style:none;margin-top:12mm;border-top:1px solid rgba(233,230,223,.18);}
+  li{display:flex;align-items:baseline;gap:4mm;padding:4.2mm 0;border-bottom:1px solid rgba(233,230,223,.13);}
+  li .n{font-family:"Noto Serif CJK SC",serif;font-size:10pt;color:#a63d2f;min-width:11mm;}
+  li .t{font-size:11pt;}
+  li .t small{display:block;font-size:8.8pt;color:#a9a294;margin-top:1mm;}
+  li .p{margin-left:auto;font-size:9pt;color:#d8cdb8;letter-spacing:.06em;}
+  .foot{margin-top:auto;font-size:9pt;line-height:1.9;color:#a9a294;border-top:1px solid rgba(233,230,223,.16);padding-top:6mm;}
+  .foot b{color:#e9e6df;font-weight:600;}
+</style>
+</head>
+<body>
+<section class="sheet">
+  <div class="partno">PART 02 · SUPPLEMENT</div>
+  <div class="hairline"></div>
+  <h1>教学增补稿<small>补上原手册没教完的五件事</small></h1>
+  <div class="lead">
+    这一部分不重复原手册的框架，只补它缺的：<b>可自测的练习</b>、<b>真正画出来的图</b>、<b>可勾选的覆盖清单</b>、
+    <b>提单到复盘的闭环</b>、<b>服务端验证的操作</b>，最后用<b>商城支付</b>把五步走完一遍。
+  </div>
+
+  <ul>
+    <li><div class="n">补一</div><div class="t">练习闭环：先写后对<small>签到 / 赠送体力，完整四段式答案与评分锚点</small></div><div class="p">A-1</div></li>
+    <li><div class="n">补二</div><div class="t">真图示范：把文字画成模型<small>保底状态机 / 支付数据流 / 跨天时间轴</small></div><div class="p">A-8</div></li>
+    <li><div class="n">补三</div><div class="t">对象 × 算子覆盖清单<small>矩阵模板、抽卡示例、缺口判定规则</small></div><div class="p">A-11</div></li>
+    <li><div class="n">补四</div><div class="t">提单 / 定级 / 回归 / 复盘<small>Bug 模板、P0–P3 判定、回归清单、5 Why</small></div><div class="p">A-13</div></li>
+    <li><div class="n">补五</div><div class="t">服务端验证三件套<small>GM 造数、抓包重放、日志 / DB 对账</small></div><div class="p">A-16</div></li>
+    <li><div class="n">补六</div><div class="t">商城支付全流程示范<small>澄清、建模、算子推演、8 条用例、90 秒口述</small></div><div class="p">A-19</div></li>
+  </ul>
+
+  <div class="foot">
+    本部分页码从 <b>A-1</b> 起单独编号，原手册 1–32 页未做任何改动。<br>
+    练习答案默认展开；做题时先用纸遮住答案区，写完再对。
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>合订版 · 封面与总目录</title>
+<style>
+  @page{size:A4;margin:0;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:#fff;}
+  body{
+    font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;
+    color:#1b1b1f;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .sheet{width:210mm;height:297mm;overflow:hidden;position:relative;page-break-after:always;}
+  .sheet:last-child{page-break-after:auto;}
+
+  /* ---------- cover ---------- */
+  .cover{
+    background:
+      radial-gradient(900px 500px at 85% 8%, rgba(47,93,138,.30), transparent 62%),
+      radial-gradient(700px 460px at 6% 96%, rgba(166,61,47,.22), transparent 60%),
+      linear-gradient(158deg,#20242c 0%,#141519 58%,#191d23 100%);
+    color:#e9e6df;padding:26mm 22mm 20mm;display:flex;flex-direction:column;
+  }
+  .kicker{font-size:9.5pt;letter-spacing:.32em;color:#b9b2a4;text-transform:uppercase;}
+  .kicker b{color:#d8cdb8;font-weight:600;}
+  .hairline{width:26mm;height:2.4pt;background:#a63d2f;margin:9mm 0 7mm;}
+  h1{font-family:"Noto Serif CJK SC",serif;font-size:46pt;line-height:1.24;font-weight:700;letter-spacing:.02em;}
+  h1 .thin{display:block;font-size:22pt;font-weight:400;color:#b9b2a4;letter-spacing:.18em;margin-top:5mm;}
+  .sub{margin-top:8mm;font-size:12pt;color:#cfc9bd;line-height:1.9;}
+  .sub em{font-style:normal;color:#e6c9a8;}
+
+  .parts{display:flex;gap:6mm;margin-top:14mm;}
+  .part{
+    flex:1;border:1px solid rgba(233,230,223,.22);border-radius:4mm;
+    padding:7mm 7mm 6mm;background:rgba(255,255,255,.035);
+  }
+  .part .no{font-size:8.5pt;letter-spacing:.22em;color:#a63d2f;}
+  .part .nm{font-family:"Noto Serif CJK SC",serif;font-size:16pt;margin:3mm 0 2.5mm;}
+  .part .ds{font-size:9.5pt;color:#a9a294;line-height:1.75;}
+  .part .pg{margin-top:5mm;font-size:9pt;color:#d8cdb8;letter-spacing:.06em;}
+
+  .cover-foot{margin-top:auto;padding-top:8mm;border-top:1px solid rgba(233,230,223,.16);font-size:9.5pt;color:#a9a294;line-height:1.95;}
+  .cover-foot span{color:#e9e6df;}
+
+  /* ---------- toc ---------- */
+  .toc{padding:20mm 20mm 16mm;background:#fdfcf9;}
+  .toc-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid #1b1b1f;padding-bottom:4mm;}
+  .toc-head h2{font-family:"Noto Serif CJK SC",serif;font-size:24pt;letter-spacing:.04em;}
+  .toc-head .en{font-size:8.5pt;letter-spacing:.3em;color:#8a8478;text-transform:uppercase;}
+  .note{margin-top:5mm;font-size:8.8pt;line-height:1.85;color:#5c6470;background:#f4f1ea;border-left:2.5pt solid #a63d2f;padding:3.5mm 4mm;}
+  .partlabel{margin:8mm 0 2mm;display:flex;align-items:baseline;gap:4mm;}
+  .partlabel .p1{font-family:"Noto Serif CJK SC",serif;font-size:13.5pt;font-weight:700;}
+  .partlabel .p2{font-size:8.5pt;letter-spacing:.16em;color:#8a8478;}
+  .partlabel .pg{margin-left:auto;font-size:8.5pt;color:#8a8478;letter-spacing:.08em;}
+  ul.lst{list-style:none;}
+  ul.lst li{display:flex;align-items:baseline;gap:3.2mm;padding:2.35mm 0;border-bottom:1px dotted #ddd8cc;}
+  ul.lst li:last-child{border-bottom:none;}
+  .num{font-family:"Noto Serif CJK SC",serif;font-size:10pt;color:#a63d2f;min-width:8mm;}
+  .nm{font-size:10.2pt;}
+  .nm small{color:#7b746a;font-size:8.8pt;margin-left:2.5mm;}
+  .dots{flex:1;border-bottom:1px dotted #cfc9bb;transform:translateY(-1mm);}
+  .pg{font-size:9.5pt;color:#33475b;font-variant-numeric:tabular-nums;}
+  .howto{margin-top:7mm;border:1px solid #e2ddd1;border-radius:3mm;padding:5mm 5.5mm;background:#fff;}
+  .howto .t{font-size:9pt;letter-spacing:.14em;color:#a63d2f;margin-bottom:2.5mm;}
+  .howto p{font-size:9pt;line-height:1.95;color:#3a4250;}
+  .toc-foot{position:absolute;left:20mm;right:20mm;bottom:12mm;display:flex;justify-content:space-between;font-size:8pt;color:#9a9386;letter-spacing:.08em;}
+</style>
+</head>
+<body>
+
+<!-- ================= 封面 ================= -->
+<section class="sheet cover">
+  <div class="kicker">游戏测试 · 面试复盘 2026 · <b>合订版</b></div>
+  <div class="hairline"></div>
+  <h1>测试逻辑性学习手册<span class="thin">原手册 ＋ 教学增补</span></h1>
+  <div class="sub">
+    不是想得多，而是每一步都有依据。<br>
+    原手册 <em>9 章 + 附录</em>，增补稿 <em>6 个教学补丁</em>：练习闭环、真图示范、覆盖清单、提单定级、服务端验证、全流程示范。
+  </div>
+
+  <div class="parts">
+    <div class="part">
+      <div class="no">PART 01</div>
+      <div class="nm">原手册</div>
+      <div class="ds">概念 · 建模 · 推演 · 用例 · 取舍 · 口述 · 复盘<br>含 10 类算子、4 个示范、逐字稿与追问树</div>
+      <div class="pg">页码 1 — 32 · 保持原编号</div>
+    </div>
+    <div class="part">
+      <div class="no">PART 02</div>
+      <div class="nm">教学增补</div>
+      <div class="ds">2 道先写后对练习 · 3 张真图 · 覆盖矩阵<br>Bug 模板与定级 · 抓包重放 · 支付全流程</div>
+      <div class="pg">页码 A-1 — A-23</div>
+    </div>
+  </div>
+
+  <div class="cover-foot">
+    适用：<span>3–6 年游戏测试社招</span>　一面场景题 / 简历初筛 / 二面项目追问<br>
+    用法：<span>先写后对，别只看不写</span>　第 3、4、6 章与增补一、二、六必须动手画图与写用例
+  </div>
+</section>
+
+<!-- ================= 总目录 ================= -->
+<section class="sheet toc">
+  <div class="toc-head">
+    <h2>合订版总目录</h2>
+    <div class="en">Contents</div>
+  </div>
+
+  <div class="note">
+    原手册页码保持 1–32 未改动，避免正文中「见第 X 页」的交叉引用失效；增补稿单独编为 A-1–A-23。
+    两部分之间加了一页分隔页，不影响原手册任何一页的内容与顺序。
+  </div>
+
+  <div class="partlabel">
+    <div class="p1">第一部分 · 原手册</div>
+    <div class="p2">NINE CHAPTERS + APPENDIX</div>
+    <div class="pg">页码 1–32</div>
+  </div>
+  <ul class="lst">
+    <li><div class="num">01</div><div class="nm">诊断<small>先看清问题：你卡在哪</small></div><div class="dots"></div><div class="pg">3</div></li>
+    <li><div class="num">02</div><div class="nm">定义<small>什么是测试逻辑性</small></div><div class="dots"></div><div class="pg">5</div></li>
+    <li><div class="num">03</div><div class="nm">方法<small>五步思考链，拿到任何功能都能推</small></div><div class="dots"></div><div class="pg">7</div></li>
+    <li><div class="num">04</div><div class="nm">推演工具<small>十类失效算子</small></div><div class="dots"></div><div class="pg">13</div></li>
+    <li><div class="num">05</div><div class="nm">选型<small>什么场景用什么逻辑</small></div><div class="dots"></div><div class="pg">15</div></li>
+    <li><div class="num">06</div><div class="nm">完整示范<small>从建模到取舍的四个例子</small></div><div class="dots"></div><div class="pg">17</div></li>
+    <li><div class="num">07</div><div class="nm">参考答案<small>模拟一面 Q1–Q3 与扣分点</small></div><div class="dots"></div><div class="pg">22</div></li>
+    <li><div class="num">08</div><div class="nm">表达<small>逐字稿、追问树与完整对话</small></div><div class="dots"></div><div class="pg">25</div></li>
+    <li><div class="num">09</div><div class="nm">行动<small>14 天训练计划与简历改写</small></div><div class="dots"></div><div class="pg">29</div></li>
+    <li><div class="num">A</div><div class="nm">附录<small>概率验证小抄、常用口径与来源</small></div><div class="dots"></div><div class="pg">31</div></li>
+  </ul>
+
+  <div class="partlabel">
+    <div class="p1">第二部分 · 教学增补稿</div>
+    <div class="p2">SIX PATCHES</div>
+    <div class="pg">页码 A-1–A-23</div>
+  </div>
+  <ul class="lst">
+    <li><div class="num">补一</div><div class="nm">练习闭环：先写后对<small>签到 / 赠送体力两道完整题 + 评分锚点</small></div><div class="dots"></div><div class="pg">A-1</div></li>
+    <li><div class="num">补二</div><div class="nm">真图示范：把文字画成模型<small>保底状态机 / 支付数据流 / 跨天时间轴</small></div><div class="dots"></div><div class="pg">A-8</div></li>
+    <li><div class="num">补三</div><div class="nm">对象 × 算子覆盖清单<small>空模板 + 抽卡示例 + 判定规则</small></div><div class="dots"></div><div class="pg">A-11</div></li>
+    <li><div class="num">补四</div><div class="nm">提单 / 定级 / 回归 / 复盘<small>Bug 模板、P0–P3、回归清单、5 Why</small></div><div class="dots"></div><div class="pg">A-13</div></li>
+    <li><div class="num">补五</div><div class="nm">服务端验证三件套<small>GM 造数 / 抓包重放 / 日志对账</small></div><div class="dots"></div><div class="pg">A-16</div></li>
+    <li><div class="num">补六</div><div class="nm">商城支付全流程示范<small>五步走完 + 8 条四段式 + 逐字稿</small></div><div class="dots"></div><div class="pg">A-19</div></li>
+  </ul>
+
+  <div class="howto">
+    <div class="t">如果只有一周，按这条路径走</div>
+    <p>原手册 03–04 章（建立五步链与 10 类算子）→ 增补一（两道题先写后对，暴露断点）→ 原手册 06 章（看四个示范怎么收口）→ 增补二 + 增补六（自己画一遍、走一遍支付链路）→ 增补四、五（补齐提单、定级、回归与服务端验证）。</p>
+  </div>
+
+  <div class="toc-foot"><span>测试逻辑性学习手册 · 合订版</span><span>2026 · 一面通关</span></div>
+</section>
+
+</body>
+</html>

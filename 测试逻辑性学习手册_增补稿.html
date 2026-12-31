@@ -697,7 +697,7 @@
 
     <figure class="fig">
       <div class="figtitle">图 1 · 抽卡保底状态机（大小保底 + 跨池继承）</div>
-      <svg viewBox="0 0 960 420" role="img" aria-label="抽卡保底状态机">
+      <svg viewBox="0 0 980 450" role="img" aria-label="抽卡保底状态机">
         <defs>
           <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7a"/>
@@ -709,64 +709,77 @@
 
         <!-- states -->
         <g font-family="Noto Sans CJK SC, sans-serif">
-          <rect x="40" y="110" width="150" height="70" rx="10" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.6"/>
-          <text x="115" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">无累计 0</text>
-          <text x="115" y="161" text-anchor="middle" font-size="12" fill="#5c6470">首抽基准态</text>
+          <rect x="30" y="130" width="150" height="76" rx="10" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.6"/>
+          <text x="105" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">无累计 0</text>
+          <text x="105" y="184" text-anchor="middle" font-size="11.5" fill="#5c6470">首抽基准态</text>
 
-          <rect x="270" y="110" width="160" height="70" rx="10" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.6"/>
-          <text x="350" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">累计中 n</text>
-          <text x="350" y="161" text-anchor="middle" font-size="12" fill="#5c6470">1 ≤ n ≤ 89</text>
+          <rect x="250" y="130" width="170" height="76" rx="10" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.6"/>
+          <text x="335" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">累计中 n</text>
+          <text x="335" y="184" text-anchor="middle" font-size="11.5" fill="#5c6470">1 ≤ n ≤ 89</text>
 
-          <rect x="500" y="110" width="150" height="70" rx="10" fill="#fdf6e7" stroke="#b06a12" stroke-width="1.6"/>
-          <text x="575" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">临界 90</text>
-          <text x="575" y="161" text-anchor="middle" font-size="12" fill="#5c6470">下一抽未出即硬保底</text>
+          <rect x="500" y="130" width="160" height="76" rx="10" fill="#fdf6e7" stroke="#b06a12" stroke-width="1.6"/>
+          <text x="580" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">临界 90</text>
+          <text x="580" y="184" text-anchor="middle" font-size="11.5" fill="#5c6470">下一抽即硬保底</text>
 
-          <rect x="720" y="110" width="180" height="70" rx="10" fill="#fceeeb" stroke="#a63d2f" stroke-width="1.6"/>
-          <text x="810" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">大保底</text>
-          <text x="810" y="161" text-anchor="middle" font-size="12" fill="#5c6470">下次必中 UP</text>
+          <rect x="740" y="130" width="200" height="76" rx="10" fill="#fceeeb" stroke="#a63d2f" stroke-width="1.6"/>
+          <text x="840" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">大保底</text>
+          <text x="840" y="184" text-anchor="middle" font-size="11.5" fill="#5c6470">下次必中 UP</text>
 
-          <rect x="420" y="310" width="200" height="56" rx="10" fill="#eef3f8" stroke="#2f5d8a" stroke-width="1.6"/>
-          <text x="520" y="334" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">清零 / 复位</text>
-          <text x="520" y="353" text-anchor="middle" font-size="11.5" fill="#5c6470">计数归 0，记录 +1</text>
+          <rect x="390" y="340" width="220" height="60" rx="10" fill="#eef3f8" stroke="#2f5d8a" stroke-width="1.6"/>
+          <text x="500" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">清零 / 复位</text>
+          <text x="500" y="386" text-anchor="middle" font-size="11" fill="#5c6470">计数归 0，记录 +1</text>
+
+          <!-- 跨池继承（虚线） -->
+          <rect x="710" y="26" width="240" height="58" rx="10" fill="#fffaf6" stroke="#a63d2f" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <text x="830" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a63d2f">新卡池（继承 n）</text>
+          <text x="830" y="70" text-anchor="middle" font-size="11" fill="#5c6470">保底标记重置，计数不清零</text>
         </g>
 
         <!-- edges -->
         <g stroke="#5b6b7a" stroke-width="1.6" fill="none">
-          <line x1="190" y1="145" x2="262" y2="145" marker-end="url(#ar1)"/>
-          <line x1="430" y1="145" x2="492" y2="145" marker-end="url(#ar1)"/>
-          <line x1="650" y1="145" x2="712" y2="145" marker-end="url(#ar1)"/>
+          <line x1="180" y1="168" x2="242" y2="168" marker-end="url(#ar1)"/>
+          <line x1="420" y1="168" x2="492" y2="168" marker-end="url(#ar1)"/>
+          <line x1="660" y1="168" x2="732" y2="168" marker-end="url(#ar1)"/>
           <!-- self loop on B -->
-          <path d="M 380 110 C 380 72, 420 72, 420 110" marker-end="url(#ar1)"/>
+          <path d="M 370 130 C 370 86, 420 86, 420 130" marker-end="url(#ar1)"/>
           <!-- B -> A (mid hit) -->
-          <path d="M 300 110 L 300 46 L 115 46 L 115 102" marker-end="url(#ar1)"/>
-          <!-- C -> J -->
-          <line x1="575" y1="180" x2="575" y2="302" marker-end="url(#ar1)"/>
+          <path d="M 300 130 L 300 50 L 105 50 L 105 122" marker-end="url(#ar1)"/>
+          <!-- B -> J (mid hit) -->
+          <path d="M 300 206 L 300 300 L 430 300 L 430 332" marker-end="url(#ar1)"/>
+          <!-- C -> J (UP hit) -->
+          <line x1="580" y1="206" x2="580" y2="332" marker-end="url(#ar1)"/>
           <!-- D -> J -->
-          <path d="M 810 180 L 810 338 L 628 338" marker-end="url(#ar1)"/>
-          <!-- J -> A -->
-          <path d="M 420 338 L 115 338 L 115 188" marker-end="url(#ar1)"/>
+          <path d="M 840 206 L 840 370 L 618 370" marker-end="url(#ar1)"/>
+          <!-- J -> A (reset) -->
+          <path d="M 390 370 L 105 370 L 105 214" marker-end="url(#ar1)"/>
+        </g>
+        <!-- 跨池虚线 -->
+        <path d="M 580 130 L 580 55 L 702 55" stroke="#a63d2f" stroke-width="1.4" fill="none" stroke-dasharray="6 4" marker-end="url(#arR)"/>
+
+        <!-- 编号徽标：与下方边表行号一一对应 -->
+        <g font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">
+          <circle cx="211" cy="168" r="10" fill="#fff" stroke="#5b6b7a"/><text x="211" y="172" fill="#33475b">1</text>
+          <circle cx="395" cy="79" r="10" fill="#fff" stroke="#5b6b7a"/><text x="395" y="83" fill="#33475b">2</text>
+          <circle cx="456" cy="168" r="10" fill="#fff" stroke="#5b6b7a"/><text x="456" y="172" fill="#33475b">3</text>
+          <circle cx="352" cy="300" r="10" fill="#fff" stroke="#5b6b7a"/><text x="352" y="304" fill="#33475b">4</text>
+          <circle cx="580" cy="272" r="10" fill="#fff" stroke="#5b6b7a"/><text x="580" y="276" fill="#33475b">4</text>
+          <circle cx="696" cy="168" r="10" fill="#fff" stroke="#5b6b7a"/><text x="696" y="172" fill="#33475b">5</text>
+          <circle cx="724" cy="370" r="10" fill="#fff" stroke="#5b6b7a"/><text x="724" y="374" fill="#33475b">6</text>
+          <circle cx="645" cy="55" r="10" fill="#fff" stroke="#a63d2f"/><text x="645" y="59" fill="#a63d2f">7</text>
         </g>
 
         <!-- labels -->
-        <g font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#33475b">
-          <text x="226" y="136" text-anchor="middle">单抽未出 A</text>
-          <text x="461" y="136" text-anchor="middle">n=89 且未出 A</text>
-          <text x="681" y="136" text-anchor="middle">出非 UP（歪）</text>
-          <text x="400" y="64" text-anchor="middle" fill="#2f5d8a">未出 A：n→n+1</text>
-          <text x="214" y="38" text-anchor="middle" fill="#2f5d8a">中途出 A → 清零</text>
-          <text x="587" y="250" fill="#b06a12">出 UP → 清零</text>
-          <text x="720" y="330" fill="#a63d2f">必中 UP 后清零</text>
-          <text x="258" y="360" text-anchor="middle" fill="#2f5d8a">复位 0</text>
+        <g font-family="Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#33475b">
+          <text x="200" y="398" text-anchor="middle" fill="#2f5d8a">复位 0</text>
+          <text x="900" y="212" text-anchor="end" fill="#a63d2f" font-size="11">必中后清零</text>
         </g>
 
         <!-- illegal note -->
         <g font-family="Noto Sans CJK SC, sans-serif">
-          <text x="40" y="405" font-size="12" fill="#a63d2f">
-            非法边：过期池请求 → 拒绝且不扣费　｜　计数为负 → 服务端拒绝　｜　跨池 → 按继承规则迁移到新池初始态
-          </text>
+          <text x="30" y="432" font-size="12" fill="#a63d2f">非法边：过期池请求 → 拒绝且不扣费　｜　计数为负 → 服务端拒绝　｜　跨池 → 按第 7 行规则迁移</text>
         </g>
       </svg>
-      <figcaption>实线 = 合法迁移；底部红色说明 = 必须验证的非法边。图中每条实线在用例表里都要有对应的一条。</figcaption>
+      <figcaption>图中编号 = 下方边表的行号（同一条边只画一次）。实线为合法迁移，红色虚线为跨池继承，底部为必须验证的非法边。</figcaption>
     </figure>
 
     <div class="tw">
